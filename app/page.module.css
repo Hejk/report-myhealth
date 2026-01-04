@@ -1,141 +1,520 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
+.main {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.75rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: start;
+  margin-top: 2rem;
+  flex: 1;
+}
+
+/* Layout transition for analysis state */
+.grid.analyzing {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.heroContent {
+  padding-top: 4vh;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.title {
+  font-size: 4.5rem;
+  line-height: 1;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: white;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.titleHighlight {
+  background: linear-gradient(to right, var(--primary), var(--accent-success));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 4rem;
+  line-height: 1.6;
+  max-width: 90%;
+}
+
+.uploadArea {
+  position: relative;
+  border-radius: 32px;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.main {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+.uploadArea::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(14, 165, 233, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
+.uploadArea:hover {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
+.uploadArea:hover::before,
+.uploadArea.dragging::before {
+  opacity: 1;
+}
+
+.uploadArea.dragging {
+  border-color: var(--primary);
+  background: rgba(14, 165, 233, 0.05);
+  transform: scale(1.02);
+}
+
+.uploadIcon {
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 10px var(--primary-glow));
+}
+
+.uploadText {
+  font-size: 1.25rem;
+  color: white;
   font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
+  margin-bottom: 0.5rem;
 }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
+.uploadSubtext {
+  font-size: 0.95rem;
   color: var(--text-secondary);
 }
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
+/* Agent Protocol Side */
+.agentPanel {
+  min-height: 700px;
+  max-height: 85vh;
+  padding: 2rem;
   display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.ctas a {
+.panelHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 1.25rem;
+}
+
+.terminal {
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.logLine {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.logTimestamp {
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.logMessage {
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.status_thinking {
+  color: var(--accent-warning);
+}
+
+.status_success {
+  color: var(--accent-success);
+}
+
+.status_error {
+  color: var(--accent-danger);
+}
+
+/* History Section */
+.historyItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.historyItem:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--primary);
+  transform: translateX(6px);
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  color: var(--accent-danger);
+  opacity: 0;
+  padding: 6px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.historyItem:hover .deleteBtn {
+  opacity: 0.6;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.analyzingArea {
+  border-color: var(--primary) !important;
+  background: rgba(14, 165, 233, 0.05) !important;
+  cursor: wait !important;
+}
+
+.scanLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, var(--primary), transparent);
+  box-shadow: 0 0 15px var(--primary-glow);
+  z-index: 10;
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .title {
+    font-size: 3.5rem;
+  }
+}
+
+@media print {
+
+  /* Print overrides existing in prev implementation should be maintained or slightly refined */
+  /* Fix print visibility */
+  .heroContent {
+    display: block !important;
+    animation: none !important;
+    padding-top: 0 !important;
+  }
+
+  /* Hide everything by default but keep uploadArea visible for images */
+  .header,
+  .agentPanel,
+  .chat-widget,
+  .historyItem,
+  .recentLogsHeader,
+  .deleteBtn,
+  :global(button),
+  .title,
+  .subtitle,
+  .uploadIcon,
+  .uploadText,
+  .uploadSubtext {
+    display: none !important;
+  }
+
+  /* Custom Print Styles for Upload Area */
+  .uploadArea {
+    border: none !important;
+    background: none !important;
+    padding: 0 !important;
+    margin-bottom: 2rem !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .fileList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* Hide the "selected X files" text and "add more" button in print */
+  .fileList>div:first-child,
+  .fileList>div:last-child {
+    display: none !important;
+  }
+
+  /* Style the image container for print */
+  .fileList>div:nth-child(2) {
+    justify-content: flex-start !important;
+  }
+
+  /* Override glass-panel for images in print */
+  .uploadArea .glass-panel {
+    border: 1px solid #eee !important;
+    background: none !important;
+    padding: 5px !important;
+    break-inside: avoid;
+  }
+
+  .uploadArea img {
+    max-height: 300px;
+    /* Limit height so they don't take up too much pages */
+    width: auto;
+    object-fit: contain;
+  }
+
+  /* Hide remove buttons on images */
+  .uploadArea button {
+    display: none !important;
+    /* Redundant but safe */
+  }
+
+  .main {
+    padding: 0;
+    max-width: 100%;
+    min-height: auto;
+  }
+
+  .grid {
+    display: block !important;
+    margin-top: 0;
+  }
+
+  /* Make panels look like paper */
+  .glass-panel {
+    background: white !important;
+    color: black !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Ensure text colors are black for print */
+  .markdownContent,
+  .markdownContent h1,
+  .markdownContent h2,
+  .markdownContent h3,
+  .markdownContent h4,
+  .markdownContent p,
+  .markdownContent li {
+    color: black !important;
+  }
+
+  .markdownContent pre {
+    background: #f5f5f5 !important;
+    border: 1px solid #ddd;
+  }
+}
+
+/* Image Modal Styles */
+.imageModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  cursor: zoom-out;
+  animation: fadeIn 0.3s ease;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.imageModalContent {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  animation: zoomIn 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
-}
-
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+@keyframes zoomIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  to {
+    transform: scale(1);
+    opacity: 1;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+/* Markdown Content Styles */
+.markdownContent {
+  color: var(--text-main);
+  line-height: 1.7;
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
+.markdownContent h1,
+.markdownContent h2,
+.markdownContent h3,
+.markdownContent h4 {
+  color: white;
+  /* Heading color */
+  margin-top: 1.5rem;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+}
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+.markdownContent h1 {
+  font-size: 1.8rem;
+}
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+.markdownContent h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 0.5rem;
+}
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+.markdownContent h3 {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.markdownContent p {
+  margin-bottom: 1rem;
+}
+
+.markdownContent ul,
+.markdownContent ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.markdownContent li {
+  margin-bottom: 0.5rem;
+}
+
+.markdownContent strong {
+  color: var(--accent-success);
+  /* Highlight key points */
+}
+
+.markdownContent blockquote {
+  border-left: 4px solid var(--primary);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.5rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.markdownContent code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.85em;
+}
+
+.markdownContent pre {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
 }

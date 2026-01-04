@@ -1,0 +1,159 @@
+.container {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.container:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+}
+
+.value {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.abnormal {
+    color: var(--accent-danger);
+}
+
+.normal {
+    color: var(--accent-success);
+}
+
+.chartTrack {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    position: relative;
+    margin: 1.5rem 0 0.5rem;
+    overflow: visible;
+}
+
+.referenceRange {
+    position: absolute;
+    height: 100%;
+    background: rgba(16, 185, 129, 0.2);
+    border-radius: 4px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.marker {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+    transition: left 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.markerGlow {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0.4;
+    filter: blur(4px);
+    animation: pulse 2s infinite;
+}
+
+.rangeLabel {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2px;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.4;
+    }
+}
+
+.statusBadge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.dotNormal {
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+}
+
+.dotAbnormal {
+    background: #f87171;
+    box-shadow: 0 0 8px #f87171;
+}
+
+.textContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tagAbnormal {
+    background: rgba(248, 113, 113, 0.2);
+    color: #f87171;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.tagNormal {
+    background: rgba(74, 222, 128, 0.2);
+    color: #4ade80;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.valueText {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #cbd5e1;
+}

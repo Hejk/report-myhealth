@@ -1,5 +1,33 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+技术栈: Next.js 16 (App Router), React 19, Tailwind CSS.
+AI/LLM: 集成了 LangChain 和 OpenAI SDK，目前配置使用 DeepSeek 模型 (DEEPSEEK_API_KEY).
+功能: "MediExplain AI | 智能医疗报告解读" - 利用多模态 AI 解读体检报告。
+
+
+## Environment Setup
+
+1. **Install Dependencies**
+
+   ```bash
+   npm install
+   ```
+
+2. **Configure Environment Variables**
+
+   Create a `.env.local` file in the root directory and add the following keys:
+
+   ```env
+   DEEPSEEK_API_KEY=your_api_key_here
+   DEEPSEEK_BASE_URL=your_base_url_here
+   ```
+
+3. **Run Development Server**
+
+   ```bash
+   npm run dev
+   ```
+
 ## Getting Started
 
 First, run the development server:
